@@ -33,6 +33,23 @@ class UpdaterTest {
         assertTrue(Updater.matchingSigners(setOf("a", "b"), setOf("b", "a")))
     }
 
+    @Test fun selectsOnlyCompatibleApks() {
+        val arm = JSONObject().put("name", "ugn-home-arm64-v8a.apk")
+        val universal = JSONObject().put("name", "ugn-home-universal.apk")
+        assertSame(arm, Updater.selectApk(listOf(universal, arm), "arm64-v8a"))
+        assertSame(universal, Updater.selectApk(listOf(arm, universal), "x86_64"))
+        assertNull(Updater.selectApk(listOf(arm), "x86_64"))
+    }
+
+    @Test fun boundsDownloadsWithoutOverflow() {
+        val limit = 512L shl 20
+        assertTrue(Updater.withinDownloadLimit(limit - 1, 1))
+        assertFalse(Updater.withinDownloadLimit(limit, 1))
+        assertFalse(Updater.withinDownloadLimit(Long.MAX_VALUE, 1))
+        assertFalse(Updater.withinDownloadLimit(-1, 1))
+        assertFalse(Updater.withinDownloadLimit(0, -1))
+    }
+
     @Test fun aFinalReleaseBeatsItsBeta() {
         assertTrue(Updater.newer("1.0.0", "1.0.0-beta"))
         assertFalse(Updater.newer("0.9.3-beta", "0.9.3-beta"))
