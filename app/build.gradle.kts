@@ -11,7 +11,7 @@ dependencies {
 
 /**
  * Release signing key: from keystore.properties (see keystore.properties.example; never
- * committed) or, in CI, from HOMEDROID_KEYSTORE* environment variables. Without either,
+ * committed) or, in CI, from UGN_HOME_KEYSTORE* environment variables. Without either,
  * release builds use the debug key, which is fine for local testing but can't update an
  * install signed with the real key.
  */
@@ -21,12 +21,12 @@ val releaseKey: Map<String, String>? = run {
         val p = Properties().apply { file.inputStream().use(::load) }
         p.stringPropertyNames().associateWith { p.getProperty(it) }
     } else {
-        System.getenv("HOMEDROID_KEYSTORE")?.let { path ->
+        System.getenv("UGN_HOME_KEYSTORE")?.let { path ->
             mapOf(
                 "storeFile" to path,
-                "storePassword" to System.getenv("HOMEDROID_KEYSTORE_PASSWORD").orEmpty(),
-                "keyAlias" to System.getenv("HOMEDROID_KEY_ALIAS").orEmpty(),
-                "keyPassword" to System.getenv("HOMEDROID_KEY_PASSWORD").orEmpty(),
+                "storePassword" to System.getenv("UGN_HOME_KEYSTORE_PASSWORD").orEmpty(),
+                "keyAlias" to System.getenv("UGN_HOME_KEY_ALIAS").orEmpty(),
+                "keyPassword" to System.getenv("UGN_HOME_KEY_PASSWORD").orEmpty(),
             )
         }
     }
