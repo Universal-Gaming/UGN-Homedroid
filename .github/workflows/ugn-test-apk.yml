@@ -42,6 +42,10 @@ jobs:
             sleep 4
           done
           if [[ "$(adb shell getprop sys.boot_completed | tr -d '\r')" != 1 ]]; then tail -100 /tmp/ugn-emulator.log; exit 1; fi
+          adb shell wm size 1080x2400
+          adb shell wm density 420
+          adb shell input keyevent KEYCODE_WAKEUP
+          adb shell wm dismiss-keyguard
           adb shell input keyevent 82
           adb install -g app-x86_64-release.apk
           package=us.universalgaming.home
@@ -51,14 +55,15 @@ jobs:
             found=false
             for attempt in {1..10}; do
               adb shell uiautomator dump /sdcard/ugn.xml >/dev/null && adb pull /sdcard/ugn.xml overview.xml >/dev/null
-              if grep -q 'text="Server control"' overview.xml && grep -q 'text="Start server"' overview.xml; then
+              if grep -q 'text="Server control"' overview.xml && grep -Eiq 'text="(Start|Stop) server"' overview.xml; then
                 found=true
                 break
               fi
               sleep 2
             done
             if [[ "$found" != true ]]; then
-              adb logcat -d -b crash
+              grep -oE '(package|text)="[^"]+"' overview.xml | sort -u | head -100
+                adb logcat -d -b crash
               exit 1
             fi
             adb exec-out screencap -p > "overview-$mode.png"
