@@ -164,7 +164,7 @@ object Updater {
         @Suppress("DEPRECATION")
         val theirs = (info.signingInfo?.apkContentsSigners ?: info.signatures).orEmpty().map { it.toCharsString() }.toSet()
         val ours = mine.signingInfo?.apkContentsSigners.orEmpty().map { it.toCharsString() }.toSet()
-        if (theirs.isEmpty() || ours.isEmpty() || theirs != ours) throw IOException("That APK is signed with a different key (a debug build?), so it can't update this install")
+        if (!matchingSigners(ours, theirs)) throw IOException("That APK is signed with a different key (a debug build?), so it can't update this install")
 
         val installer = pm.packageInstaller
         val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
@@ -201,6 +201,9 @@ object Updater {
         if (conn.responseCode != 200) throw IOException("${conn.responseCode} from ${URL(url).host}")
         return conn
     }
+
+    internal fun matchingSigners(installed: Set<String>, candidate: Set<String>): Boolean =
+        installed.isNotEmpty() && candidate.isNotEmpty() && installed == candidate
 
     /** The release with the highest version that isn't a draft and has an APK, pre-releases included. */
     fun newest(releases: JSONArray): JSONObject? =
