@@ -27,7 +27,7 @@ import java.net.URL
  * Android 12 and later once Homedroid itself installed the version being replaced.
  */
 object Updater {
-    private const val REPO = "sudiptacmd/homedroid"
+    private const val REPO = "Universal-Gaming/UGN-Homedroid"
     private const val CHANNEL = "updates"
     private const val NOTIFICATION_ID = 2
     private const val CHECK_EVERY_MS = 6 * 3600_000L
@@ -89,6 +89,7 @@ object Updater {
                 .put("size", apk?.optLong("size") ?: 0)
             checkError = null
         } catch (e: Exception) {
+            latest = null
             checkError = "Couldn't check GitHub for updates: ${e.message ?: e.javaClass.simpleName}"
         }
     }
@@ -155,7 +156,7 @@ object Updater {
         // Android 10 leaves signingInfo empty for archives unless GET_SIGNATURES is asked for too.
         val info = pm.getPackageArchiveInfo(apk.path, PackageManager.GET_SIGNING_CERTIFICATES or PackageManager.GET_SIGNATURES)
             ?: throw IOException("That file isn't an Android app")
-        if (info.packageName != ctx.packageName) throw IOException("That APK is ${info.packageName}, not Homedroid")
+        if (info.packageName != ctx.packageName) throw IOException("That APK is ${info.packageName}, not UGN Home")
         val mine = installed(ctx)
         if (info.longVersionCode < mine.longVersionCode) {
             throw IOException("That APK is an older version (${info.versionName}); Android won't downgrade")
@@ -163,7 +164,7 @@ object Updater {
         @Suppress("DEPRECATION")
         val theirs = (info.signingInfo?.apkContentsSigners ?: info.signatures).orEmpty().map { it.toCharsString() }.toSet()
         val ours = mine.signingInfo?.apkContentsSigners.orEmpty().map { it.toCharsString() }.toSet()
-        if (theirs != ours) throw IOException("That APK is signed with a different key (a debug build?), so it can't update this install")
+        if (theirs.isEmpty() || ours.isEmpty() || theirs != ours) throw IOException("That APK is signed with a different key (a debug build?), so it can't update this install")
 
         val installer = pm.packageInstaller
         val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
@@ -195,7 +196,7 @@ object Updater {
         val conn = URL(url).openConnection() as HttpURLConnection
         conn.connectTimeout = 15_000
         conn.readTimeout = 30_000
-        conn.setRequestProperty("User-Agent", "Homedroid/${installed(ctx).versionName}")
+        conn.setRequestProperty("User-Agent", "UGN-Home/${installed(ctx).versionName}")
         conn.setRequestProperty("Accept", if ("api.github.com" in url) "application/vnd.github+json" else "application/octet-stream")
         if (conn.responseCode != 200) throw IOException("${conn.responseCode} from ${URL(url).host}")
         return conn
@@ -260,7 +261,7 @@ object Updater {
                 NOTIFICATION_ID,
                 Notification.Builder(ctx, CHANNEL)
                     .setSmallIcon(R.drawable.ic_stat)
-                    .setContentTitle("Homedroid update ready")
+                    .setContentTitle("UGN Home update ready")
                     .setContentText("Tap to install it")
                     .setContentIntent(tap)
                     .setAutoCancel(true)
