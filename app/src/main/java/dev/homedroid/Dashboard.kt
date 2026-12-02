@@ -303,8 +303,23 @@ class Dashboard(private val ctx: Context) {
             .put("uptime", d.uptimeS)
             .put("running", ServerService.running)
             .put("version", ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName)
+            .put("runtimeHealth", runtimeHealth())
             .put("metrics", Metrics.sample(ctx))
             .put("node", JSONObject().put("id", cluster.state.id).put("name", cluster.name))
+    }
+
+    /** Read-only health snapshot; no shell execution or filesystem traversal. */
+    private fun runtimeHealth(): JSONObject {
+        val daemons = ServerService.supervisor?.daemons.orEmpty().toList()
+        val root = ctx.filesDir
+        return JSONObject()
+            .put("servicesTotal", daemons.size)
+            .put("servicesRunning", daemons.count { it.state.name.equals("running", true) })
+            .put("servicesBackoff", daemons.count { it.state.name.equals("backoff", true) })
+            .put("serviceRestarts", daemons.sumOf { it.restarts })
+            .put("dataFreeBytes", root.usableSpace)
+            .put("dataTotalBytes", root.totalSpace)
+            .put("lowStorage", root.totalSpace > 0 && root.usableSpace < 512L * 1024 * 1024)
     }
 
     private fun servicesJson() = jsonArray(
