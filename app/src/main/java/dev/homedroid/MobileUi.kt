@@ -295,15 +295,15 @@ class MobileUi(val activity: Activity) {
         if (selected != null) {
             val tabs = listOf(Triple("Overview", Icon.Home, MainActivity::class.java), Triple("Apps", Icon.Apps, AppsActivity::class.java),
                 Triple("Settings", Icon.Settings, SettingsActivity::class.java))
-            val bar = row().apply { setBackgroundColor(p.surfaceContainer); setPadding(dp(8), dp(4), dp(8), dp(4)) }
+            val bar = row().apply { background = shape(p.surfaceContainer, Shape.LG, p.outlineVariant); setPadding(dp(8), dp(8), dp(8), dp(8)) }
             for ((name, icon, target) in tabs) {
                 val on = name == selected
                 val item = column().apply {
                     gravity = Gravity.CENTER_HORIZONTAL; minimumHeight = dp(56)
                     val pill = FrameLayout(activity).apply {
-                        background = ripple(shape(if (on) p.secondaryContainer else Color.TRANSPARENT, Shape.FULL), shape(Color.WHITE, Shape.FULL))
+                        background = ripple(shape(if (on) p.primaryContainer else Color.TRANSPARENT, Shape.FULL), shape(Color.WHITE, Shape.FULL))
                         isDuplicateParentStateEnabled = true
-                        addView(IconView(activity, icon, if (on) p.onSecondaryContainer else p.onSurfaceVariant), FrameLayout.LayoutParams(dp(24), dp(24), Gravity.CENTER))
+                        addView(IconView(activity, icon, if (on) p.onPrimaryContainer else p.onSurfaceVariant), FrameLayout.LayoutParams(dp(24), dp(24), Gravity.CENTER))
                     }
                     addView(pill, LinearLayout.LayoutParams(dp(64), dp(32)))
                     if (on && Motion.enabled()) {
@@ -398,7 +398,12 @@ class MobileUi(val activity: Activity) {
 
     fun card(kind: CardKind = CardKind.Filled, color: Int? = null, padding: Int = Space.LG, radius: Int = Shape.XL - 4): LinearLayout = column().apply {
         val fill = color ?: when (kind) { CardKind.Filled -> containerColor; CardKind.Outlined -> p.background; CardKind.Elevated -> p.surfaceLow }
-        background = shape(fill, radius, if (kind == CardKind.Outlined) p.outlineVariant else null)
+        background = if (p.dark && color == null && kind == CardKind.Filled && p.background != Color.BLACK) {
+            GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(fill, Palette.mix(fill, p.primaryContainer, 0.12f))).apply {
+                cornerRadius = dpf(radius.toFloat())
+                setStroke(dp(1).coerceAtLeast(1), p.outlineVariant)
+            }
+        } else shape(fill, radius, if (kind == CardKind.Outlined) p.outlineVariant else null)
         if (kind == CardKind.Elevated) elevation = dpf(2f)
         setPadding(dp(padding), dp(padding), dp(padding), dp(padding))
         layoutParams = lp(bottom = Space.MD)
