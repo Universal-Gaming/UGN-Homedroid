@@ -79,6 +79,9 @@ class MainActivity : MobileActivity() {
         }
     }
 
+    private lateinit var runtimeHealthText: android.widget.TextView
+    private lateinit var storageWarning: android.widget.TextView
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         cfg = Config(this)
@@ -90,6 +93,15 @@ class MainActivity : MobileActivity() {
             "Keep it ventilated and out of the sun, and pause heavy work like transcoding until it cools down.")
         heat.view.visibility = View.GONE
         page.addView(heat.view)
+
+        val healthCard = design.card()
+        healthCard.addView(design.text("Runtime health", TypeStyle.BodyLarge))
+        runtimeHealthText = design.text("", TypeStyle.BodySmall)
+        storageWarning = design.text("Low storage: free space before installing apps.", TypeStyle.BodySmall)
+        storageWarning.visibility = View.GONE
+        healthCard.addView(runtimeHealthText)
+        healthCard.addView(storageWarning)
+        page.addView(healthCard)
 
         page.addView(design.header("Vitals"))
         battery = design.gaugeTile(Icon.Battery, "Battery")
@@ -433,6 +445,8 @@ class MainActivity : MobileActivity() {
         val online = sv != null
         val running = daemons.count { it.state == Supervisor.State.RUNNING }
         val trouble = daemons.count { it.state == Supervisor.State.BACKOFF }
+        runtimeHealthText.setTextIfChanged("$running / ${daemons.size} running · $trouble retrying · ${daemons.sumOf { it.restarts }} restarts")
+        storageWarning.setVisibleIfChanged(filesDir.totalSpace > 0 && filesDir.usableSpace < 512L * 1024 * 1024)
         when {
             online && trouble > 0 -> status.set("Needs attention", Tone.Warning)
             online -> status.set("Online", Tone.Success)
