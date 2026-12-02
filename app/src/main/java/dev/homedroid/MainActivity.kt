@@ -86,7 +86,7 @@ class MainActivity : MobileActivity() {
         super.onCreate(savedInstanceState)
         cfg = Config(this)
         Paths(this).ensure()
-        val page = design.page("Overview", "Overview", maxWidth = 1040)
+        val page = design.page("Overview", getString(R.string.app_name), maxWidth = 1040)
         page.addView(buildHero())
 
         heat = design.banner(Tone.Warning, Icon.Thermometer, "Your phone is warm",
@@ -95,11 +95,16 @@ class MainActivity : MobileActivity() {
         page.addView(heat.view)
 
         val healthCard = design.card()
-        healthCard.addView(design.text("Runtime health", TypeStyle.BodyLarge))
+        val healthHeading = design.row()
+        healthHeading.addView(design.iconBadge(Icon.Server, p.tertiaryContainer, p.onTertiaryContainer, sizeDp = 36))
+        healthHeading.addView(design.text("Runtime health", TypeStyle.TitleMedium).apply {
+            isAccessibilityHeading = true
+        }, design.lp(0, -2, 1f, start = Space.SM))
+        healthCard.addView(healthHeading)
         runtimeHealthText = design.text("", TypeStyle.BodySmall)
-        storageWarning = design.text("Low storage: free space before installing apps.", TypeStyle.BodySmall)
+        storageWarning = design.text("Low storage: free space before installing apps.", TypeStyle.BodySmall, p.warning)
         storageWarning.visibility = View.GONE
-        healthCard.addView(runtimeHealthText)
+        healthCard.addView(runtimeHealthText, design.lp(top = Space.SM))
         healthCard.addView(storageWarning)
         page.addView(healthCard)
 
@@ -155,6 +160,9 @@ class MainActivity : MobileActivity() {
             layoutParams = design.lp()
         }
         val state = design.column()
+        val heading = design.text("Server control", TypeStyle.TitleLarge).apply { isAccessibilityHeading = true }
+        heroTexts += heading
+        state.addView(heading, design.lp(bottom = Space.SM))
         val top = design.row()
         status = design.pill("Offline", Tone.Neutral)
         top.addView(status.view, design.lp(-2, -2))
@@ -223,7 +231,7 @@ class MainActivity : MobileActivity() {
     private fun share() {
         val address = dashboardUrl() ?: return design.snackbar("Connect to Wi-Fi to share an address")
         startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
-            type = "text/plain"; putExtra(Intent.EXTRA_TEXT, "Homedroid dashboard: $address")
+            type = "text/plain"; putExtra(Intent.EXTRA_TEXT, "UGN Home dashboard: $address")
         }, "Share dashboard"))
     }
 
@@ -375,7 +383,7 @@ class MainActivity : MobileActivity() {
         val overlay = FrameLayout(this).apply {
             setBackgroundColor(Color.BLACK)
             isClickable = true; isFocusable = true
-            contentDescription = "Standby screen. Tap to return to Homedroid."
+            contentDescription = "Standby screen. Tap to return to UGN Home."
             setOnClickListener { exitStandby() }
         }
         val box = design.column().apply { tag = "box"; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS }
@@ -498,18 +506,20 @@ class MainActivity : MobileActivity() {
         val bg = if (on) p.primaryContainer else p.surfaceHigh
         val ink = if (on) p.onPrimaryContainer else p.onSurface
         val soft = if (on) p.alpha(p.onPrimaryContainer, 0.8f) else p.onSurfaceVariant
-        fun apply(b: Int, i: Int, s: Int) {
-            heroBg.setColor(b)
-            heroTexts.forEach { it.setTextColor(i) }
-            summary.setTextColor(s); phone.setTextColor(s); connectLabel.setTextColor(s); noAddress.setTextColor(s)
-            heroIcons.forEach { it.color = s }
+        // Keep both gradient stops close in tone so the same text is legible across the card.
+        fun gradient(base: Int) {
+            heroBg.orientation = GradientDrawable.Orientation.TL_BR
+            heroBg.colors = intArrayOf(base, Palette.mix(base, p.tertiaryContainer, 0.22f))
         }
-        if (first) apply(bg, ink, soft)
-        else {
-            val oldBg = if (!on) p.primaryContainer else p.surfaceHigh
-            design.animateColor(oldBg, bg) { heroBg.setColor(it) }
-            apply(bg, ink, soft)
+        if (first) gradient(bg) else {
+            val oldBg = if (on) p.surfaceHigh else p.primaryContainer
+            design.animateColor(oldBg, bg, ::gradient)
         }
+        heroBg.setStroke(design.dp(1), if (on) p.primary else p.outlineVariant)
+        heroTexts.forEach { it.setTextColor(ink) }
+        summary.setTextColor(soft); phone.setTextColor(soft)
+        connectLabel.setTextColor(soft); noAddress.setTextColor(soft)
+        heroIcons.forEach { it.color = soft }
         connectBg.setColor(p.alpha(ink, 0.06f))
         if (on) toggle.paint(p.onPrimaryContainer, p.primaryContainer) else toggle.paint(ButtonKind.Filled)
         toggle.icon = if (on) Icon.Stop else Icon.Power

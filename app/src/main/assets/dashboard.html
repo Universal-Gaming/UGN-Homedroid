@@ -1050,11 +1050,32 @@ textarea.pem { min-height: 130px; resize: vertical; white-space: pre; overflow: 
 .rule { border-top: 1px solid var(--line); }
 .max { max-width: 70ch; }
 @media (max-width: 640px) { .mrow { grid-template-columns: minmax(0, 1fr) auto; } .mrow .ml { grid-column: 1 / -1; } .todo li { flex-wrap: wrap; } .todo li .btn { margin-left: 0; } }
-/* UGN cosmic chrome: only the built-in dark skin, preserving all other themes. */
-[data-skin="homedroid-dark"] { --chart-2: #00D4FF; --radius-lg: 18px; }
-[data-skin="homedroid-dark"] body { background-image: radial-gradient(ellipse at 90% 0%, rgba(139,92,246,.13), transparent 48%); }
-[data-skin="homedroid-dark"] .nav a[aria-current="page"] { box-shadow: inset 3px 0 #00D4FF; }
-[data-skin="homedroid-dark"] .brand { color: #F1F5FF; }
+/* The UGN shell follows the selected skin, accent and corner settings. */
+[data-skin="homedroid-dark"] { --orbit: #00d4ff; --chart-2: var(--orbit); }
+[data-skin="homedroid-light"] { --orbit: #00677e; }
+:is([data-skin="homedroid-dark"], [data-skin="homedroid-light"]) {
+  --cosmic-wash: linear-gradient(120deg, var(--accent-soft), var(--surface) 58%, color-mix(in srgb, var(--orbit) 9%, var(--surface)));
+}
+:is([data-skin="homedroid-dark"], [data-skin="homedroid-light"]) .login {
+  background: radial-gradient(ellipse at 18% 20%, var(--accent-soft), transparent 50%),
+              radial-gradient(ellipse at 92% 82%, color-mix(in srgb, var(--orbit) 10%, transparent), transparent 48%), var(--bg);
+}
+:is([data-skin="homedroid-dark"], [data-skin="homedroid-light"]) :is(#loginForm, [data-view="overview"] > .page-head) {
+  background: var(--cosmic-wash);
+  border: 1px solid var(--line);
+  border-block-start: 3px solid var(--accent);
+  border-radius: var(--radius-lg);
+}
+:is([data-skin="homedroid-dark"], [data-skin="homedroid-light"]) [data-view="overview"] > .page-head {
+  padding: clamp(14px, 3vw, 28px);
+  flex-wrap: wrap;
+}
+:is([data-skin="homedroid-dark"], [data-skin="homedroid-light"]) .side {
+  background: linear-gradient(175deg, var(--accent-soft), var(--surface) 220px);
+}
+:is([data-skin="homedroid-dark"], [data-skin="homedroid-light"]) .nav a[aria-current="page"] {
+  color: var(--text); background: var(--accent-soft); box-shadow: inset 3px 0 var(--orbit);
+}
 </style>
 </head>
 <body>
@@ -1139,10 +1160,10 @@ textarea.pem { min-height: 130px; resize: vertical; white-space: pre; overflow: 
 <div id="loginView" class="login hidden">
   <form class="card" id="loginForm">
     <div class="brand"><img src="/favicon.svg" alt="">UGN Home</div>
-    <div class="muted">Enter the dashboard password shown in the Homedroid app on your phone.</div>
+    <div class="muted">Enter the dashboard password shown in UGN Home on your phone.</div>
     <label class="field">Password<input id="password" type="password" autocomplete="current-password" required></label>
     <div id="loginError" class="hint" style="color:var(--bad)"></div>
-    <button class="btn primary" type="submit" style="height:38px">Log in</button>
+    <button class="btn primary" type="submit" style="min-height:44px">Log in</button>
   </form>
 </div>
 
