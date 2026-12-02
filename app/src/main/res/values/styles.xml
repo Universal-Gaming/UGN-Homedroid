@@ -2,7 +2,7 @@
 <resources>
     <!-- Window colours match MobileUi's curated palette, so screens open without a flash;
          the screens then draw edge to edge and apply dynamic colour themselves. -->
-    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+    <style name="AppThemeBase" parent="android:style/Theme.Material.Light.NoActionBar">
         <item name="android:fontFamily">sans</item>
         <item name="android:colorAccent">#6542C7</item>
         <item name="android:colorControlActivated">#6542C7</item>
@@ -11,21 +11,19 @@
         <item name="android:navigationBarColor">#E5E9FA</item>
         <item name="android:windowLightNavigationBar">true</item>
         <item name="android:windowActionModeOverlay">true</item>
-        <item name="android:windowSplashScreenBackground">#090D20</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_fg</item>
         <item name="android:windowBackground">#F1F5FF</item>
     </style>
-    <style name="AppThemeDark" parent="android:style/Theme.Material.NoActionBar">
+    <style name="AppThemeDarkBase" parent="android:style/Theme.Material.NoActionBar">
         <item name="android:fontFamily">sans</item>
         <item name="android:colorAccent">#00D4FF</item>
         <item name="android:colorControlActivated">#00D4FF</item>
         <item name="android:statusBarColor">#090D20</item>
         <item name="android:navigationBarColor">#151B35</item>
         <item name="android:windowActionModeOverlay">true</item>
-        <item name="android:windowSplashScreenBackground">#090D20</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_fg</item>
         <item name="android:windowBackground">#090D20</item>
     </style>
+    <style name="AppTheme" parent="AppThemeBase" />
+    <style name="AppThemeDark" parent="AppThemeDarkBase" />
     <style name="WidgetLabel">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
