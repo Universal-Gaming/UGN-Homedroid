@@ -9,7 +9,7 @@ import android.os.Build
  * Design tokens for the phone screens: colour roles, type scale, shapes and spacing.
  *
  * Colour roles follow Material 3. On Android 12+ they come from the wallpaper-based system
- * palette (unless the user turned that off); otherwise from a curated Homedroid teal scheme.
+ * palette (unless the user turned that off); otherwise from a curated UGN cosmic scheme.
  * Success and warning have no system palette, so they always use the curated values.
  */
 data class Palette(
@@ -88,30 +88,30 @@ data class Palette(
 
         private fun curatedDark() = Palette(
             dark = true,
-            background = c("#0E1415"), surfaceLowest = c("#090F10"), surfaceLow = c("#161D1E"),
-            surfaceContainer = c("#1A2122"), surfaceHigh = c("#242B2C"), surfaceHighest = c("#2F3637"),
-            onSurface = c("#DEE4E3"), onSurfaceVariant = c("#BEC9C6"), outline = c("#889390"), outlineVariant = c("#3F4947"),
-            primary = c("#7DD8C0"), onPrimary = c("#00382D"), primaryContainer = c("#005142"), onPrimaryContainer = c("#99F5DB"),
-            secondary = c("#B1CCC3"), secondaryContainer = c("#334B44"), onSecondaryContainer = c("#CDE8DF"),
-            tertiary = c("#A9CBE5"), tertiaryContainer = c("#284B61"), onTertiaryContainer = c("#C8E6FF"),
+            background = c("#090D20"), surfaceLowest = c("#070A18"), surfaceLow = c("#11162D"),
+            surfaceContainer = c("#151B35"), surfaceHigh = c("#20284A"), surfaceHighest = c("#2B3458"),
+            onSurface = c("#F1F5FF"), onSurfaceVariant = c("#C4B5FD"), outline = c("#9DA8CB"), outlineVariant = c("#414D76"),
+            primary = c("#C4B5FD"), onPrimary = c("#25104F"), primaryContainer = c("#5430A0"), onPrimaryContainer = c("#F1E9FF"),
+            secondary = c("#00D4FF"), secondaryContainer = c("#173C59"), onSecondaryContainer = c("#C2F3FF"),
+            tertiary = c("#00D4FF"), tertiaryContainer = c("#17435D"), onTertiaryContainer = c("#C2F3FF"),
             error = c("#FFB4AB"), onError = c("#690005"), errorContainer = c("#93000A"), onErrorContainer = c("#FFDAD6"),
             success = c("#86D993"), successContainer = c("#0F5223"), onSuccessContainer = c("#A2F5AD"),
             warning = c("#F5BF6B"), warningContainer = c("#5C4300"), onWarningContainer = c("#FFDEA8"),
-            inverseSurface = c("#DEE4E3"), inverseOnSurface = c("#2B3231"), inversePrimary = c("#006B58"),
+            inverseSurface = c("#F1F5FF"), inverseOnSurface = c("#151B35"), inversePrimary = c("#6236C5"),
         )
 
         private fun curatedLight() = Palette(
             dark = false,
-            background = c("#F5FAF8"), surfaceLowest = c("#FFFFFF"), surfaceLow = c("#EFF5F2"),
-            surfaceContainer = c("#E9EFEC"), surfaceHigh = c("#E3EAE7"), surfaceHighest = c("#DEE4E1"),
-            onSurface = c("#171D1C"), onSurfaceVariant = c("#3F4947"), outline = c("#6F7977"), outlineVariant = c("#BEC9C6"),
-            primary = c("#006B58"), onPrimary = c("#FFFFFF"), primaryContainer = c("#9EF2DA"), onPrimaryContainer = c("#002019"),
-            secondary = c("#4A635C"), secondaryContainer = c("#CDE8DF"), onSecondaryContainer = c("#06201A"),
-            tertiary = c("#42637A"), tertiaryContainer = c("#C8E6FF"), onTertiaryContainer = c("#001E2F"),
+            background = c("#F5F3FF"), surfaceLowest = c("#FFFFFF"), surfaceLow = c("#EFECFF"),
+            surfaceContainer = c("#E8E4F8"), surfaceHigh = c("#E1DCF5"), surfaceHighest = c("#DAD4EE"),
+            onSurface = c("#151B35"), onSurfaceVariant = c("#484362"), outline = c("#71688C"), outlineVariant = c("#C9C1DF"),
+            primary = c("#6236C5"), onPrimary = c("#FFFFFF"), primaryContainer = c("#E4D9FF"), onPrimaryContainer = c("#25104F"),
+            secondary = c("#265D75"), secondaryContainer = c("#D0F2FF"), onSecondaryContainer = c("#092B40"),
+            tertiary = c("#00677E"), tertiaryContainer = c("#C2F3FF"), onTertiaryContainer = c("#002D3C"),
             error = c("#BA1A1A"), onError = c("#FFFFFF"), errorContainer = c("#FFDAD6"), onErrorContainer = c("#410002"),
             success = c("#1B6D2F"), successContainer = c("#A4F4AE"), onSuccessContainer = c("#002109"),
             warning = c("#7C5800"), warningContainer = c("#FFDEA8"), onWarningContainer = c("#271900"),
-            inverseSurface = c("#2B3231"), inverseOnSurface = c("#ECF2EF"), inversePrimary = c("#7DD8C0"),
+            inverseSurface = c("#151B35"), inverseOnSurface = c("#F1F5FF"), inversePrimary = c("#C4B5FD"),
         )
 
         /**
