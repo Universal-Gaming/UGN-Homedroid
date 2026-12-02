@@ -46,6 +46,13 @@ class BackupCoreTest {
         assertTrue(temp.root.listFiles()!!.isEmpty())
     }
 
+    @Test fun rejectsCompressedInputOverQuota() {
+        assertThrows(java.io.IOException::class.java) {
+            BackupCore.stage(archive("a" to "hello").inputStream(), temp.root, maxCompressedBytes = 8)
+        }
+        assertTrue(temp.root.listFiles()!!.isEmpty())
+    }
+
     @Test fun knownDigest() {
         assertEquals("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
             BackupCore.sha256("abc".byteInputStream()))
