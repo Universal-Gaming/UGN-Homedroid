@@ -24,6 +24,15 @@ class UpdaterTest {
         assertNull(Updater.newest(JSONArray()))
     }
 
+    @Test fun rejectsMissingOrDifferentSigners() {
+        assertFalse(Updater.matchingSigners(emptySet(), emptySet()))
+        assertFalse(Updater.matchingSigners(setOf("a"), emptySet()))
+        assertFalse(Updater.matchingSigners(emptySet(), setOf("a")))
+        assertFalse(Updater.matchingSigners(setOf("a"), setOf("b")))
+        assertFalse(Updater.matchingSigners(setOf("a", "b"), setOf("a")))
+        assertTrue(Updater.matchingSigners(setOf("a", "b"), setOf("b", "a")))
+    }
+
     @Test fun aFinalReleaseBeatsItsBeta() {
         assertTrue(Updater.newer("1.0.0", "1.0.0-beta"))
         assertFalse(Updater.newer("0.9.3-beta", "0.9.3-beta"))
