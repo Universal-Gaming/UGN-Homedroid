@@ -1,5 +1,6 @@
 package dev.homedroid
 
+import java.io.FilterInputStream
 import java.io.File
 import java.io.InputStream
 import java.io.IOException
@@ -17,15 +18,41 @@ object BackupCore {
         return parts
     }
 
+    internal class BoundedInput(input: InputStream, private var remaining: Long) : FilterInputStream(input) {
+        init { require(remaining > 0) }
+        override fun read(): Int {
+            val value = super.read()
+            if (value >= 0 && remaining-- <= 0) throw IOException("Compressed archive exceeds quota")
+            return value
+        }
+        override fun read(b: ByteArray, off: Int, len: Int): Int {
+            if (len == 0) return 0
+            val n = super.read(b, off, minOf(len.toLong(), remaining.coerceAtLeast(0) + 1).toInt())
+            if (n > remaining) throw IOException("Compressed archive exceeds quota")
+            if (n > 0) remaining -= n
+            return n
+        }
+        override fun skip(n: Long): Long {
+            val buf = ByteArray(8192)
+            var done = 0L
+            while (done < n) {
+                val count = read(buf, 0, minOf(n - done, buf.size.toLong()).toInt())
+                if (count < 0) break
+                done += count
+            }
+            return done
+        }
+    }
+
     fun stage(input: InputStream, privateParent: File, maxBytes: Long = 512L * 1024 * 1024,
-              maxEntries: Int = 10000): File {
+              maxEntries: Int = 10000, maxCompressedBytes: Long = 512L * 1024 * 1024): File {
         require(maxBytes > 0 && maxEntries > 0)
         val root = Files.createTempDirectory(privateParent.toPath(), "migration-").toFile()
         try {
             var remaining = maxBytes
             var entries = 0
             val seen = HashSet<String>()
-            ZipInputStream(input).use { zip ->
+            ZipInputStream(BoundedInput(input, maxCompressedBytes)).use { zip ->
                 while (true) {
                     val entry = zip.nextEntry ?: break
                     if (++entries > maxEntries) throw IOException("Too many entries")
