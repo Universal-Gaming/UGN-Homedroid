@@ -77,7 +77,7 @@ object Updater {
             val apks = (0 until assets.length()).map { assets.getJSONObject(it) }.filter { it.getString("name").endsWith(".apk") }
             val abi = when (Oci.archFor(Paths(ctx).libDir)) { "arm64" -> "arm64-v8a"; "arm" -> "armeabi-v7a"; else -> "x86_64" }
             val apk = apks.firstOrNull { it.getString("name").endsWith("-$abi.apk") }
-                ?: apks.firstOrNull { it.getString("name").endsWith("-universal.apk") } ?: apks.firstOrNull()
+                ?: apks.firstOrNull { it.getString("name").endsWith("-universal.apk") }
             latest = JSONObject()
                 .put("version", rel.getString("tag_name").removePrefix("v"))
                 .put("name", rel.optString("name"))
@@ -108,6 +108,7 @@ object Updater {
                     while (true) {
                         val n = input.read(buf)
                         if (n < 0) break
+                        if (done + n > (512L shl 20)) throw IOException("APK exceeds 512 MB")
                         out.write(buf, 0, n)
                         done += n
                     }
@@ -128,7 +129,7 @@ object Updater {
 
     private fun startJob(ctx: Context, async: Boolean = true, fetch: (File) -> Unit): String? {
         synchronized(this) {
-            if (busy) return "An update is already in progress"
+            if (busy || state == "confirm") return "An update is already in progress"
             state = "downloading"; error = null; done = 0
         }
         val work = {
