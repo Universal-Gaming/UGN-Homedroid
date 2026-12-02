@@ -1359,6 +1359,7 @@ textarea.pem { min-height: 130px; resize: vertical; white-space: pre; overflow: 
 
     <section data-view="overview">
       <div class="page-head"><div><h1>Overview</h1><div class="sub" id="ovSub">&nbsp;</div></div><div class="ov-tools" id="ovTools"></div></div>
+      <div class="card pad" id="ugnRuntimeHealth" hidden aria-live="polite"></div>
       <div class="dash-tabs" id="dashTabs" role="tablist" aria-label="Dashboards" hidden></div>
       <!-- Widgets are drawn here from the saved dashboard (see Widgets). The four built-in widgets keep their ids. -->
       <div class="wgrid" id="ovGrid"></div>
@@ -4609,6 +4610,19 @@ async function renderOverview() {
   $('#sideDevice').textContent = `${s.model} · Android ${s.android}`;
   setHTML($('#ovSub'), `${esc(s.model)} · Android ${esc(s.android)} · up ${ago(s.uptime)}`);
   push('cpu', mt.cpu); push('rx', mt.rxBps); push('tx', mt.txBps);
+  const health = s.runtimeHealth, healthCard = $('#ugnRuntimeHealth');
+  if (healthCard) {
+    healthCard.hidden = !health;
+    if (health) {
+      const count = v => Number.isFinite(v) && v >= 0 ? String(Math.floor(v)) : '—';
+      setHTML(healthCard, '<h2>Runtime health</h2><div class="row" style="flex-wrap:wrap;gap:16px">' +
+        '<span>Running: <b>' + count(health.servicesRunning) + ' / ' + count(health.servicesTotal) + '</b></span>' +
+        '<span>Backoff: <b>' + count(health.servicesBackoff) + '</b></span>' +
+        '<span>Restarts: <b>' + count(health.serviceRestarts) + '</b></span>' +
+        '<span>Storage free: <b>' + count(health.dataFreeBytes / 1048576) + ' MiB</b></span></div>' +
+        (health.lowStorage === true ? '<p role="alert">Low storage: less than 512 MiB available. Free space before installing apps.</p>' : ''));
+    }
+  }
   paintInspector(d); renderDash();
   await paintWidgets();
 }
