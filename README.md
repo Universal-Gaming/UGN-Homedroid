@@ -50,23 +50,18 @@ UGN Home is **0.9.6.6 beta**. Android 10+ is required. Use the ARM64 APK for mos
 
 **[Download the UGN Home app artifact](https://github.com/Universal-Gaming/UGN-Homedroid/actions/runs/47005918669/artifacts/15672890995)**
 
-| Phone | APK included in artifact |
+| Phone | APK |
 |---|---|
-| Most phones, 64-bit ARM | `app-arm64-v8a-release.apk` |
-| Older 32-bit ARM phones | `app-armeabi-v7a-release.apk` |
-| x86_64 emulators / compatible Chromebooks | `app-x86_64-release.apk` |
-| Not sure; larger download | `app-universal-release.apk` |
+| Most phones, 64-bit ARM | [app-arm64-v8a-release.apk](https://github.com/Universal-Gaming/UGN-Homedroid/releases/download/v0.9.6.6-beta/homedroid-0.9.6.6-beta-arm64-v8a.apk) |
+| Older 32-bit ARM phones | [app-armeabi-v7a-release.apk](https://github.com/Universal-Gaming/UGN-Homedroid/releases/download/v0.9.6.6-beta/homedroid-0.9.6.6-beta-armeabi-v7a.apk) |
+| x86_64 emulators / compatible Chromebooks | [app-x86_64-release.apk](https://github.com/Universal-Gaming/UGN-Homedroid/releases/download/v0.9.6.6-beta/homedroid-0.9.6.6-beta-x86_64.apk) |
+| Universal | [app-universal-release.apk](https://github.com/Universal-Gaming/UGN-Homedroid/releases/download/v0.9.6.6-beta/homedroid-0.9.6.6-beta-universal.apk) |
 
-For the previous upstream 0.9.6.5 package set:
+**Verified build artifact:** [download all APKs](https://github.com/Universal-Gaming/UGN-Homedroid/actions/runs/47005918669/artifacts/15672890995)
 
-| Phone | Legacy upstream APK |
-|---|---|
-| Most phones, 64-bit ARM | [homedroid-0.9.6.5-beta-arm64-v8a.apk](https://github.com/sudiptacmd/homedroid/releases/download/v0.9.6.5-beta/homedroid-0.9.6.5-beta-arm64-v8a.apk) |
-| Older 32-bit ARM phones | [homedroid-0.9.6.5-beta-armeabi-v7a.apk](https://github.com/sudiptacmd/homedroid/releases/download/v0.9.6.5-beta/homedroid-0.9.6.5-beta-armeabi-v7a.apk) |
-| x86_64 emulators / compatible Chromebooks | [homedroid-0.9.6.5-beta-x86_64.apk](https://github.com/sudiptacmd/homedroid/releases/download/v0.9.6.5-beta/homedroid-0.9.6.5-beta-x86_64.apk) |
-| Universal | [homedroid-0.9.6.5-beta-universal.apk](https://github.com/sudiptacmd/homedroid/releases/download/v0.9.6.5-beta/homedroid-0.9.6.5-beta-universal.apk) |
+SHA-256 verification: [SHA256SUMS](https://github.com/Universal-Gaming/UGN-Homedroid/releases/download/v0.9.6.6-beta/SHA256SUMS)
 
-The legacy [SHA256SUMS](https://github.com/sudiptacmd/homedroid/releases/download/v0.9.6.5-beta/SHA256SUMS) covers that upstream package set.
+For the previous upstream 0.9.6.5 package set, see the upstream Homedroid project release history. UGN Home 0.9.6.6 links and package names above are the supported UGN downloads.
 
 Download and extract the artifact, then install the APK for your phone ABI. Replacing an older signed installation may require uninstalling the old package first.
 
@@ -76,20 +71,18 @@ adb install -r app-universal-release.apk
 
 ### Homedroid Desktop downloads
 
-The companion is a small Rust binary, about 1 MB on Linux, with no separate language runtime.
-Unpack it and run `homedroid-desktop` (`homedroid-desktop.exe` on Windows). With no arguments,
-it opens a local control page at `http://127.0.0.1:8891`.
+The UGN Home desktop companion is provided with UGN 0.9.6.6 beta. Download the companion and the Android APK from the verified UGN Home artifact:
 
-| Computer | 0.9.6 beta download |
+**[Download UGN Home APK and Desktop artifacts](https://github.com/Universal-Gaming/UGN-Homedroid/actions/runs/47005918669/artifacts/15672890995)**
+
+| Computer | UGN 0.9.6.6 companion |
 |---|---|
-| Linux x86_64 | [homedroid-desktop-v0.9.6.5-beta-linux-x86_64.tar.gz](https://github.com/sudiptacmd/homedroid/releases/download/v0.9.6.5-beta/homedroid-desktop-v0.9.6.5-beta-linux-x86_64.tar.gz) |
-| Linux ARM64 | [homedroid-desktop-v0.9.6.5-beta-linux-aarch64.tar.gz](https://github.com/sudiptacmd/homedroid/releases/download/v0.9.6.5-beta/homedroid-desktop-v0.9.6.5-beta-linux-aarch64.tar.gz) |
-| Windows x86_64 | [homedroid-desktop-v0.9.6.5-beta-windows-x86_64.zip](https://github.com/sudiptacmd/homedroid/releases/download/v0.9.6.5-beta/homedroid-desktop-v0.9.6.5-beta-windows-x86_64.zip) |
-| macOS Intel + Apple Silicon | [homedroid-desktop-v0.9.6.5-beta-macos-universal.tar.gz](https://github.com/sudiptacmd/homedroid/releases/download/v0.9.6.5-beta/homedroid-desktop-v0.9.6.5-beta-macos-universal.tar.gz) |
+| Linux x86_64 | [homedroid-desktop-v0.9.6.6-beta-linux-x86_64.tar.gz](https://github.com/Universal-Gaming/UGN-Homedroid/releases/download/v0.9.6.6-beta/homedroid-desktop-v0.9.6.6-beta-linux-x86_64.tar.gz) |
+| Linux ARM64 | [homedroid-desktop-v0.9.6.6-beta-linux-aarch64.tar.gz](https://github.com/Universal-Gaming/UGN-Homedroid/releases/download/v0.9.6.6-beta/homedroid-desktop-v0.9.6.6-beta-linux-aarch64.tar.gz) |
+| Windows x86_64 | [homedroid-desktop-v0.9.6.6-beta-windows-x86_64.zip](https://github.com/Universal-Gaming/UGN-Homedroid/releases/download/v0.9.6.6-beta/homedroid-desktop-v0.9.6.6-beta-windows-x86_64.zip) |
+| macOS Intel + Apple Silicon | [homedroid-desktop-v0.9.6.6-beta-macos-universal.tar.gz](https://github.com/Universal-Gaming/UGN-Homedroid/releases/download/v0.9.6.6-beta/homedroid-desktop-v0.9.6.6-beta-macos-universal.tar.gz) |
 
-[All releases](https://github.com/sudiptacmd/homedroid/releases) ·
-[Desktop setup and permissions](desktop/README.md) ·
-[Desktop protocol](docs/desktop-protocol.md)
+[Desktop setup and permissions](desktop/README.md) · [Desktop protocol](docs/desktop-protocol.md)
 
 ## Getting started
 
