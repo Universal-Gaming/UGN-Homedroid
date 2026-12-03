@@ -99,11 +99,10 @@ class Alpine(private val ctx: Context, private val paths: Paths) {
             val partial = File(paths.root, "alpine.partial")
             removeTree(partial)
             partial.mkdirs()
-            // Our own extractor: Android 10's tar fails on the (impossible) chown.
-            java.util.zip.GZIPInputStream(tgz.inputStream().buffered(), 64 * 1024).use { Tar(partial).extract(it) }
+            // Use the shared secure extractor and transaction, preserving rollback and locking.
+            TarRootfsExtractor(partial).extract(tgz)
             tgz.delete()
-            removeTree(root)
-            if (!partial.renameTo(root)) throw IOException("could not move Alpine into place")
+            RootfsTransaction(root).use { it.commit(partial) }
             log("Alpine $VERSION installed")
         }
         // Alpine's /media is the default media library, which shouldn't open on the empty mount

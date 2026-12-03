@@ -73,8 +73,15 @@ class Tar(private val root: File, private val oci: Boolean = false) {
                 '2' -> {
                     deleteHost(target)
                     target.parentFile?.mkdirs()
+                    val symlinkTarget = if (link.startsWith("/")) {
+                        val parent = rel.substringBeforeLast('/', "")
+                        val dest = normalize(link) ?: ""
+                        relativeLink(parent, dest)
+                    } else {
+                        link
+                    }
                     try {
-                        Os.symlink(link, target.path)
+                        Os.symlink(symlinkTarget, target.path)
                     } catch (e: ErrnoException) {
                         throw IOException("symlink $rel: ${e.message}")
                     }
@@ -263,6 +270,17 @@ class Tar(private val root: File, private val oci: Boolean = false) {
         private object NullOutput : java.io.OutputStream() {
             override fun write(b: Int) {}
             override fun write(b: ByteArray, off: Int, len: Int) {}
+        }
+
+        private fun relativeLink(parent: String, destination: String): String {
+            val from = parent.split('/').filter { it.isNotEmpty() }
+            var common = 0
+            val to = destination.split('/').filter { it.isNotEmpty() }
+            while (common < from.size && common < to.size && from[common] == to[common]) common++
+            val ups = List(from.size - common) { ".." }
+            val tail = to.drop(common)
+            val parts = ups + tail
+            return parts.joinToString("/").ifEmpty { "." }
         }
     }
 }
