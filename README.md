@@ -1,27 +1,24 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/logo/homedroid-logo-dark.svg">
-    <img src="docs/logo/homedroid-logo-light.svg" alt="Homedroid: turn an old Android phone into a home server" width="520">
+    <img src="docs/logo/homedroid-logo-light.svg" alt="UGN Home: turn an old Android phone into a home server" width="520">
   </picture>
 </p>
 
-# Homedroid: turn an old Android phone into a home server
+# UGN Home: turn an old Android phone into a home server
 
-[![Release](https://img.shields.io/github/v/release/sudiptacmd/homedroid?include_prereleases&label=release&color=2ea043)](https://github.com/sudiptacmd/homedroid/releases)
-[![Build](https://img.shields.io/github/actions/workflow/status/sudiptacmd/homedroid/build.yml?branch=main)](https://github.com/sudiptacmd/homedroid/actions/workflows/build.yml)
-[![GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-3ddc84)](LICENSE)
-![Android 10+](https://img.shields.io/badge/Android-10%2B-3ddc84)
-![No root](https://img.shields.io/badge/root-not%20needed-00e5ff)
+[![Build](https://img.shields.io/github/actions/workflow/status/Universal-Gaming/UGN-Homedroid/build.yml?branch=main&label=build&color=6542c7)](https://github.com/Universal-Gaming/UGN-Homedroid/actions/workflows/build.yml)
+[![GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-6542c7)](LICENSE)
+![Android 10+](https://img.shields.io/badge/Android-10%2B-6542c7)
+![No root](https://img.shields.io/badge/root-not%20needed-00d4ff)
 
-**[Website](https://homedroid.seltiv.com/) · [Video guides](https://homedroid.seltiv.com/guides/) · [Download 0.9.6.5 beta](https://github.com/sudiptacmd/homedroid/releases/tag/v0.9.6.5-beta) · [Desktop companion](#homedroid-desktop) · [Send feedback](https://github.com/sudiptacmd/homedroid/issues/new/choose)**
+**[Download UGN Home 0.9.6.6 beta](https://github.com/Universal-Gaming/UGN-Homedroid/actions/runs/47005918669/artifacts/15672890995) · [GitHub source](https://github.com/Universal-Gaming/UGN-Homedroid) · [Send feedback](https://github.com/Universal-Gaming/UGN-Homedroid/issues/new/choose)**
 
-That phone in your drawer still has a CPU, a camera, Wi-Fi and storage. It can do more than
-hold a charge badly. **Homedroid turns an old Android phone into a self-hosted home server**:
-Jellyfin, a NAS for USB drives and microSD cards, photo backup, web apps, local AI and home
-automation. Install one APK, start the server, open the web dashboard. **No root or Termux.**
+That phone in your drawer still has a CPU, camera, Wi-Fi and storage. **UGN Home turns an old Android phone into a self-hosted home server** with Jellyfin, NAS storage, photo backup, web hosting, local AI and home automation. Install one APK, tap **Start server**, open the dashboard, and keep the phone running.
 
-In **0.9.6 beta**, it also earns its place on the desk: a standby clock, a MacroPads button
-deck and a wireless webcam through Homedroid Desktop. Free software, built by Sudipta Goswami.
+**No root or Termux.** The Android interface uses UGN Home's light and cosmic dark themes, with server vitals, battery status, storage, network information and one-tap app controls. The bundled dashboard opens at `http://<phone-ip>:8800`.
+
+In **0.9.6.6 beta**, UGN Home includes the latest Android splash branding and a transactional, secure rootfs installer for Alpine Linux.
 
 <img src="docs/screenshots/dashboard-overview-dark.png" width="1000" alt="Homedroid 0.9.6 web dashboard: an old Android phone home server, Forest theme, server health and live vitals">
 
@@ -49,27 +46,33 @@ release.
 
 ## Download
 
-Homedroid is **0.9.6.5 beta**. Android 10+ is required. Use ARM64 for most modern phones;
-Immich and local llama.cpp need 64-bit. Per-ABI APKs are about 50 to 60 MB and the universal
-APK is larger. Apps and AI models download separately.
+UGN Home is **0.9.6.6 beta**. Android 10+ is required. Use the ARM64 APK for most modern 64-bit phones, the ARMv7 APK for older 32-bit phones, or the universal APK if you are unsure.
 
-| Phone | APK |
+**[Download the UGN Home app artifact](https://github.com/Universal-Gaming/UGN-Homedroid/actions/runs/47005918669/artifacts/15672890995)**
+
+| Phone | APK included in artifact |
+|---|---|
+| Most phones, 64-bit ARM | `app-arm64-v8a-release.apk` |
+| Older 32-bit ARM phones | `app-armeabi-v7a-release.apk` |
+| x86_64 emulators / compatible Chromebooks | `app-x86_64-release.apk` |
+| Not sure; larger download | `app-universal-release.apk` |
+
+For the previous upstream 0.9.6.5 package set:
+
+| Phone | Legacy upstream APK |
 |---|---|
 | Most phones, 64-bit ARM | [homedroid-0.9.6.5-beta-arm64-v8a.apk](https://github.com/sudiptacmd/homedroid/releases/download/v0.9.6.5-beta/homedroid-0.9.6.5-beta-arm64-v8a.apk) |
 | Older 32-bit ARM phones | [homedroid-0.9.6.5-beta-armeabi-v7a.apk](https://github.com/sudiptacmd/homedroid/releases/download/v0.9.6.5-beta/homedroid-0.9.6.5-beta-armeabi-v7a.apk) |
 | x86_64 emulators / compatible Chromebooks | [homedroid-0.9.6.5-beta-x86_64.apk](https://github.com/sudiptacmd/homedroid/releases/download/v0.9.6.5-beta/homedroid-0.9.6.5-beta-x86_64.apk) |
-| Not sure; larger download | [homedroid-0.9.6.5-beta-universal.apk](https://github.com/sudiptacmd/homedroid/releases/download/v0.9.6.5-beta/homedroid-0.9.6.5-beta-universal.apk) |
+| Universal | [homedroid-0.9.6.5-beta-universal.apk](https://github.com/sudiptacmd/homedroid/releases/download/v0.9.6.5-beta/homedroid-0.9.6.5-beta-universal.apk) |
 
-Open the APK on the phone and allow installation from your browser or file manager, or run:
+The legacy [SHA256SUMS](https://github.com/sudiptacmd/homedroid/releases/download/v0.9.6.5-beta/SHA256SUMS) covers that upstream package set.
+
+Download and extract the artifact, then install the APK for your phone ABI. Replacing an older signed installation may require uninstalling the old package first.
 
 ```sh
-adb install homedroid-0.9.6.5-beta-arm64-v8a.apk
+adb install -r app-universal-release.apk
 ```
-
-Check APK downloads against [SHA256SUMS](https://github.com/sudiptacmd/homedroid/releases/download/v0.9.6.5-beta/SHA256SUMS).
-Signed releases install over earlier signed releases and keep your apps and data.
-**Updating Homedroid:** dashboard → Settings → App updates. Android may ask for confirmation
-on the phone. **Updating installed server apps:** use their Update button in Apps or Modules.
 
 ### Homedroid Desktop downloads
 
@@ -176,21 +179,17 @@ server, Jellyfin, qBittorrent and a few small services comfortably. Add the whol
 automation set and you want 4 GB; Immich or a local AI model want 6 GB or more. Android closes
 background apps when memory runs low, so leave some headroom.
 
-## The phone app and dashboard
+## The UGN Home app and dashboard
 
 <p>
-  <img src="docs/screenshots/phone-main.png" width="210" alt="Homedroid Material 3 phone overview with server vitals">
-  <img src="docs/screenshots/phone-apps.png" width="210" alt="Homedroid app library with install and update controls">
-  <img src="docs/screenshots/phone-settings.png" width="210" alt="Homedroid settings in the OLED black theme">
+  <img src="docs/screenshots/phone-main.png" width="210" alt="UGN Home phone overview with server status, battery, temperature, CPU, memory, storage and network">
+  <img src="docs/screenshots/phone-apps.png" width="210" alt="UGN Home app library with installed services and update controls">
+  <img src="docs/screenshots/phone-settings.png" width="210" alt="UGN Home settings in the OLED black theme">
 </p>
 
-The phone app follows your wallpaper colours on Android 12+, or uses light, dark and OLED
-black themes. An idle Overview can become a dim, drifting clock. App lock protects the phone
-interface with a PIN or biometrics.
+The phone app follows UGN's cosmic light and dark palettes and includes server status, battery, temperature, CPU, memory, storage and network cards. An idle Overview can become a dim, drifting clock. App lock protects the phone interface with a PIN or biometrics.
 
-The dashboard ships inside the APK, so it works on your LAN without internet access. Pick
-sidebar, rail, top bar, split, focus or kiosk mode; choose a theme and arrange overview widgets.
-Use Ctrl/Cmd+K to jump between pages.
+The dashboard ships inside the APK and uses UGN's cosmic workspace design. It includes Overview, Modules, Deployments, Files, Network, Cameras, Cluster, AI, Terminal, SSH and Settings.
 
 <p>
   <img src="docs/screenshots/dashboard-overview-light.png" width="440" alt="Homedroid web dashboard with top bar layout and light theme">
@@ -492,20 +491,12 @@ The marketing site is static HTML/CSS/JS in [`site/`](site/), published by
 
 ## Contributing and feedback
 
-The most useful contribution is trying it on a phone and reporting what happened. Include the
-model, Android version and service log. [`tools/bench.py`](tools/bench.py) measures your device;
-emulator throughput is not evidence of real Wi-Fi performance.
+The most useful contribution is trying UGN Home on a phone and reporting what happened. Include the model, Android version and service log.
 
-- 🐛 [Report a bug](https://github.com/sudiptacmd/homedroid/issues/new?template=bug_report.yml).
-- 📱 [Share your phone](https://github.com/sudiptacmd/homedroid/issues/new?template=phone_report.yml).
-- 💡 [Suggest an app or feature](https://github.com/sudiptacmd/homedroid/issues/new?template=feature_request.yml).
+- 🐛 [Report a bug](https://github.com/Universal-Gaming/UGN-Homedroid/issues/new)
+- 💡 [Suggest an app or feature](https://github.com/Universal-Gaming/UGN-Homedroid/issues/new)
 - 🛠️ Add apps to [`apps.json`](app/src/main/assets/apps.json), fix a bug or improve the docs.
-  Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credits and license
 
-Built by **Sudipta Goswami** and contributors. Homedroid and Homedroid Desktop are free software
-under the [GNU General Public License v3.0](LICENSE). Bundled components keep their own
-licenses; see [THIRD_PARTY.md](THIRD_PARTY.md). The earlier media walkthrough uses Blender
-Foundation open movies (*Sintel*, *Big Buck Bunny*, *Elephants Dream*, *Tears of Steel*),
-© Blender Foundation, [CC BY](https://creativecommons.org/licenses/by/3.0/).
+UGN Home is free software under the [GNU General Public License v3.0](LICENSE). It is based on the upstream Homedroid project by Sudipta Goswami and contributors, with UGN branding and installation identity under Universal-Gaming. Bundled components keep their own licenses; see [THIRD_PARTY.md](THIRD_PARTY.md).
